@@ -1,0 +1,36 @@
+import mongoose from "mongoose";
+
+const userSchema = new mongoose.Schema({
+    username: {type: String, required: true, unique: true},
+    email: {type: String, required: true, unique: true},
+    password: {type: String, required: true},
+    admin: {type: Boolean, required: true},
+    streamer: {type: Boolean, required: true},
+    hidden: {type: Boolean, default: false},
+    urlShortcut: {type: String, unique: true, sparse: true},
+    pfpUrl: {type: String, required: false, default: "https://hivtuberexposite.s3.us-west-1.amazonaws.com/defaultPfp.png"},
+    avatarUrl: {type: String, required: false, default: "https://hivtuberexposite.s3.us-west-1.amazonaws.com/defaultAvatar.png"},
+    twitch: {type: String, sparse: true},
+    youtube: {type: String, sparse: true},
+    iriam: {type: String, sparse: true},
+    twitter: {type: String, sparse: true},
+    bluesky: {type: String, sparse: true},
+    publicEmail: {type: String, sparse: true},
+    discord: {type: String, sparse: true},
+    kofi: {type: String, sparse: true},
+    throne: {type: String, sparse: true},
+    patreon: {type: String, sparse: true},
+    introduction: {type: String, sparse: true},
+    oshiMark: {type: String, sparse: true},
+    nameLogo: {type: String, sparse: true},
+    mosaicColor1: {type: String, sparse: true},
+    mosaicColor2: {type: String, sparse: true},
+    pfpZoom: {type: Number, sparse: true},
+    pfpHPlacement:{type: Number, sparse: true},
+    pfpVPlacement:{type: Number, sparse: true},
+    avatarZoom:{type: Number, sparse: true},
+    avatarHPlacement:{type: Number, sparse: true},
+    avatarVPlacement:{type: Number, sparse: true},
+})
+
+export const User = mongoose.models.User ||  mongoose.model('User', userSchema)

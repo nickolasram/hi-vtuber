@@ -14,13 +14,118 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #fff;
+    --foreground: #000;
   }
 }
 
 body {
   background: var(--background);
+  background-image: url("assets/img/hibg2.png");
+  background-size: contain;
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+.xxxconic{
+  background-size: 100% 100%;
+  background-position: 0px 0px;
+  background-image: conic-gradient(from 0deg at 50% 50%, #cdffd9 0%, #94b9ff 49%, #cdffd9 100%);
+}
+
+.infinite-scroll {
+  animation-name: inf-scroll-animation;
+  animation-duration: 30s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+}
+
+@keyframes inf-scroll-animation {
+  from {transform: translateX(-100%);}
+  to {transform: translateX(0);}
+}
+
+.infinite-reverse-scroll {
+  animation-name: inf-rev-scroll-animation;
+  animation-duration: 15s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+}
+
+@keyframes inf-rev-scroll-animation {
+  from {transform: translateX(0);}
+  to {transform: translateX(-100%);}
+}
+
+.hover-through{
+  pointer-events: none;
+}
+
+.xxxx{
+  background: #CDFFD9;
+  background: linear-gradient(90deg,rgba(205, 255, 217, 1) 25%, rgba(148, 185, 255, 1) 75%);
+}
+
+.quoteImage{
+  transform-box: fill-box;
+}
+
+.map-bg{
+  background-image: url("assets/img/map.png");
+}
+
+.news-border{
+  background: #CDFFD9;
+  background: linear-gradient(90deg,rgba(205, 255, 217, 1) 25%, rgba(148, 185, 255, 1) 75%);
+}
+
+.scheduleEntry {
+  display: grid;
+  grid-template-columns: repeat(22, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  grid-column-gap: 0px;
+  grid-row-gap: 0px;
+}
+
+.react-calendar {
+  min-width: 350px;
+}
+
+.filter-wrap {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: 10px;
+}
+
+@keyframes teleport-animation {
+  0% {
+    height: 420px;
+    opacity: 1;
+  }
+  47%{
+    height: 0;
+    opacity: 0;
+  }
+  53%{
+    height: 0;
+    opacity: 0;
+  }
+  100%{
+    height: 420px;
+    opacity: 1;
+  }
+}
+
+.pfpPreviewClip{
+  clip-path: path("M17 0H74l-17 74H0Z");
+}
+
+.platformIconContainer>div:first-child>div {
+  clip-path: polygon(0 0, 100% 0, 100% 70%, 0 100%);
+  z-index: 200;
+}
+
+.platformIconContainer>div:last-child>div {
+  place-self: start;
+  background-color: red;
 }
